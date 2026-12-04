@@ -11,7 +11,7 @@ window.SERAGAM = {
   uniforms: [
     { name: "Patrol Senin–Rabu", division: "Patrol", ranks: "Berlaku Senin–Rabu", color: "#1b4d34", img: "", imgFemale: "",
       desc: "Seragam patrol untuk hari Senin sampai Rabu.",
-      male: [["Torso","948 Texture 5 atau 949 Texture 1"],["Shirt","423-434"],["Shoes","Isi nama / ID"],["Body Armor","233-234"],["Bags and Parachute","191"],["Hands","37 atau 38"],["Legs","781 Texture 1"],["Shoes","25"]],
+      male: [["Torso","948 Texture 5 atau 949 Texture 1"],["Shirt","423-434"],["Body Armor","233-234"],["Bags and Parachute","191"],["Hands","37 atau 38"],["Legs","781 Texture 1"],["Shoes","25"]],
       female: [["Top","Isi nama / ID"],["Pants","Isi nama / ID"],["Shoes","Isi nama / ID"],["Vest","Isi nama / ID"],["Badge","Isi nama / ID"]],
       rules: [] },
     { name: "Patrol Kamis–Jumat", division: "Patrol", ranks: "Berlaku Kamis–Jumat", color: "#2d6a4f", img: "", imgFemale: "",
