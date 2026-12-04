@@ -6,14 +6,13 @@ Semua isi yang bisa kamu ubah ada di folder `public/`:
 | Mau ubah apa | Edit file |
 |---|---|
 | Nama situs, versi, favicon, footer, **profil & kontak pembuat**, **donasi**, **pengumuman / operasi aktif**, teks Beranda, FAQ, duty tips, tombol Original Handbook | `site.js` |
-| Isi **Handbook** (semua halaman & tabel). **Kamus Ten Code ikut berubah otomatis** karena datanya diambil dari halaman Ten Codes, Response Codes, dan Radio Abbreviations di sini | `data.js` |
+| Isi **Handbook** (semua halaman & tabel, termasuk **Barang Ilegal** dan **Alur Court Verdict**). **Kamus Ten Code ikut berubah otomatis** karena datanya diambil dari halaman Ten Codes, Response Codes, dan Radio Abbreviations di sini | `data.js` |
 | Isi **Panduan Seragam** | `seragam-data.js` |
-| Daftar **Barang Ilegal** (nama barang per kategori, ikon) | `barang-data.js` |
 | Daftar **Tools** (tambah/hapus tool) | `tools-data.js` |
 | Warna / tampilan | `styles.css` (baris paling atas) |
-| Gambar & favicon, **foto seragam** (`assets/seragam/`), **ikon barang** (`assets/barang/`) | folder `assets/` |
+| Gambar & favicon, **foto seragam** (`assets/seragam/`) | folder `assets/` |
 
-File lain (`app.js`, `home.js`, `seragam.js`, `barang.js`, `tools.js`, `tencode.js`, `shared.js`, `guard.js`, `*.html`) adalah mesinnya. Tidak perlu disentuh.
+File lain (`app.js`, `home.js`, `seragam.js`, `tools.js`, `tencode.js`, `shared.js`, `guard.js`, `*.html`) adalah mesinnya. Tidak perlu disentuh.
 
 ## Cara edit lewat browser (paling mudah)
 1. Buka repo di GitHub → folder `public` → klik file yang mau diubah.
@@ -138,17 +137,15 @@ Salin satu blok di dalam `uniforms: [ ... ]`:
 - Foto bisa diklik pengunjung untuk dilihat ukuran penuh.
 - Kalau nama file salah ketik, kartu menampilkan tulisan **"Foto tidak ditemukan"** beserta path-nya. Cek ejaan nama file (huruf besar/kecil harus sama persis).
 
-## 7. Daftar Barang Ilegal (`barang-data.js`)
-Halaman **Barang Ilegal** cuma info sekilas: nama barang yang jarang ditemukan tapi wajib disita, dikelompokkan per kategori, dengan kolom pencarian dan filter kategori.
-Salin satu baris di dalam `items: [ ... ]` untuk menambah barang:
+## 7. Daftar Barang Ilegal (`data.js`, halaman `barang-ilegal`)
+Daftar barang ilegal ada di Handbook (grup Prosedur), sebagai info sekilas nama barang yang jarang ditemukan tapi wajib disita.
+Buka `data.js`, cari `"id": "barang-ilegal"`. Isinya block `weapons` (warna merah) yang dibagi per kategori:
 ```js
-{ name: "Nama Item", cat: "Alat Kejahatan", img: "" },
+{ "name": "Keycard", "items": ["Blue Keycard", "Green Keycard", "Gold Keycard"] },
 ```
-- `cat` harus sama persis dengan salah satu nama di `categories: [...]` (bagian atas file). Kategori sekarang: Alat Kejahatan, Keycard, Barang Curian, Peralatan Narkoba, Bahan Narkoba, Narkoba.
-- **Kategori baru:** tambah `{ name: "Nama Kategori", color: "#hex" }` di `categories`. Urutan di `categories` = urutan tampil.
-- Teks pembuka ada di `intro`. Mau tambah poin aturan di atas daftar? Isi `rules: ["Poin 1", "Poin 2"]`.
-- **Ikon barang:** taruh file png/jpg (kotak, kecil) di `public/assets/barang/`, lalu isi `img: "assets/barang/hack-usb.png"`. Kalau `img` kosong atau filenya tidak ketemu, kartu menampilkan inisial nama barang.
-- Hapus barang: hapus satu baris `{ name: ... },` utuh.
+- **Tambah barang:** tambahkan nama di dalam `items` kategori yang sesuai (pisahkan dengan koma).
+- **Kategori baru:** salin satu blok `{ "name": ..., "items": [...] }` di dalam `classes`.
+- Barang otomatis ikut terbaca di pencarian Handbook.
 
 ## 8. Tambah Tool (`tools-data.js`)
 Salin satu blok di dalam `tools: [ ... ]`:

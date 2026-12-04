@@ -768,6 +768,84 @@ const POCKETBOOK = {
       ]
     },
     {
+      "id": "barang-ilegal",
+      "icon": "⚠",
+      "title": "Barang Ilegal",
+      "group": "Prosedur",
+      "blocks": [
+        {
+          "type": "intro",
+          "text": "Barang-barang di bawah ini jarang ditemukan, jadi kenali namanya. Kalau ketemu saat menggeledah suspect atau kendaraan, sita sebagai barang bukti."
+        },
+        {
+          "type": "weapons",
+          "variant": "illegal",
+          "classes": [
+            {
+              "name": "Alat Kejahatan",
+              "items": [
+                "Hack USB",
+                "Micro Hack USB",
+                "Thermite",
+                "Lockpick",
+                "Special Metal",
+                "Fake Plate"
+              ]
+            },
+            {
+              "name": "Keycard",
+              "items": [
+                "Blue Keycard",
+                "Green Keycard",
+                "Gold Keycard"
+              ]
+            },
+            {
+              "name": "Barang Curian",
+              "items": [
+                "Diamonds Box",
+                "Painting",
+                "Gold Bar"
+              ]
+            },
+            {
+              "name": "Peralatan Narkoba",
+              "items": [
+                "Opium Oven",
+                "Cauldron Opium",
+                "Meth Cooking Table",
+                "Meth Oven",
+                "Bagging Table",
+                "Baggy"
+              ]
+            },
+            {
+              "name": "Bahan Narkoba",
+              "items": [
+                "Acid",
+                "Pseudo",
+                "Phos",
+                "Liquid Meth",
+                "Poppy Seed",
+                "Poppy",
+                "Opium Base",
+                "Morphine",
+                "Cannabis Seed"
+              ]
+            },
+            {
+              "name": "Narkoba",
+              "items": [
+                "Weed",
+                "Meth",
+                "Opium"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "mdt-process",
       "icon": "▤",
       "title": "Penggunaan MDT",

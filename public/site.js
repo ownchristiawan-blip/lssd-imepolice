@@ -53,7 +53,7 @@ window.SITE = {
     quick: [
       { label: "Kamus Ten Code", href: "tencode.html" }, { label: "Ten Codes", href: "handbook.html#ten-codes" }, { label: "Response Codes", href: "handbook.html#response-code" },
       { label: "Miranda Right", href: "handbook.html#bls-miranda" }, { label: "Penal Code Robbery", href: "handbook.html#penal-robbery" },
-      { label: "Senjata Kepolisian", href: "handbook.html#senjata-legal" }, { label: "Barang Ilegal", href: "barang.html" }
+      { label: "Senjata Kepolisian", href: "handbook.html#senjata-legal" }, { label: "Barang Ilegal", href: "handbook.html#barang-ilegal" }
     ],
     tipsTitle: "Duty tips",
     tips: ["Selalu update posisi saat pengejaran.", "Bacakan Miranda Rights saat memborgol suspect.", "Dokumentasikan bukti sebelum meninggalkan lokasi."],

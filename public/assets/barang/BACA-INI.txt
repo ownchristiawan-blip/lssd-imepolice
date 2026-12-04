@@ -1,3 +1,0 @@
-Taruh ikon barang ilegal di folder ini (png/jpg/webp, kotak, kecil saja ~20-100 KB).
-Nama file huruf kecil tanpa spasi, misalnya: hack-usb.png
-Lalu di barang-data.js isi field img barang itu: img: "assets/barang/hack-usb.png"

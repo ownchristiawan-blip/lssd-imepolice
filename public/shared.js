@@ -8,7 +8,7 @@
     }
     return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><polygon points="${p.join(" ")}"/>${c.join("")}</g><circle cx="50" cy="50" r="12" fill="none" stroke="var(--star-in)" stroke-width="2.6"/></svg>`;
   };
-  const L = [["index.html", "Beranda", "home"], ["handbook.html", "Handbook", "handbook"], ["seragam.html", "Seragam", "seragam"], ["barang.html", "Barang Ilegal", "barang"], ["tools.html", "Tools", "tools"]];
+  const L = [["index.html", "Beranda", "home"], ["handbook.html", "Handbook", "handbook"], ["seragam.html", "Seragam", "seragam"], ["tools.html", "Tools", "tools"]];
   document.getElementById("nav-root").outerHTML = `<header class="nav"><a class="logo" href="index.html"><i>${star()}</i><span>${S.name}</span></a>${L.map((l) => `<a class="l${l[2] === page ? " on" : ""}" href="${l[0]}">${l[1]}</a>`).join("")}<button id="theme" aria-label="Ganti tema">◐</button></header>`;
   document.getElementById("foot-root").outerHTML = `<footer class="foot"><div class="foot-in"><div><b>${S.full}</b><br>${S.domain}</div><div>${S.credit}<br>v${S.version}${S.donate ? ` · <a href="${S.donate.href}" target="_blank" rel="noopener noreferrer">Donasi ↗</a>` : ""}</div></div></footer>`;
   if (S.favicon) { const ic = document.createElement("link"); ic.rel = "icon"; ic.href = S.favicon; document.head.appendChild(ic); }
