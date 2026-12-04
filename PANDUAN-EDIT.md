@@ -8,11 +8,12 @@ Semua isi yang bisa kamu ubah ada di folder `public/`:
 | Nama situs, versi, favicon, footer, **profil & kontak pembuat**, **donasi**, **pengumuman / operasi aktif**, teks Beranda, FAQ, duty tips, tombol Original Handbook | `site.js` |
 | Isi **Handbook** (semua halaman & tabel). **Kamus Ten Code ikut berubah otomatis** karena datanya diambil dari halaman Ten Codes, Response Codes, dan Radio Abbreviations di sini | `data.js` |
 | Isi **Panduan Seragam** | `seragam-data.js` |
+| Daftar **Barang Ilegal** (nama, berat, kategori, catatan sita, pasal/denda) | `barang-data.js` |
 | Daftar **Tools** (tambah/hapus tool) | `tools-data.js` |
 | Warna / tampilan | `styles.css` (baris paling atas) |
-| Gambar & favicon, **foto seragam** (`assets/seragam/`) | folder `assets/` |
+| Gambar & favicon, **foto seragam** (`assets/seragam/`), **ikon barang** (`assets/barang/`) | folder `assets/` |
 
-File lain (`app.js`, `home.js`, `seragam.js`, `tools.js`, `tencode.js`, `shared.js`, `guard.js`, `*.html`) adalah mesinnya. Tidak perlu disentuh.
+File lain (`app.js`, `home.js`, `seragam.js`, `barang.js`, `tools.js`, `tencode.js`, `shared.js`, `guard.js`, `*.html`) adalah mesinnya. Tidak perlu disentuh.
 
 ## Cara edit lewat browser (paling mudah)
 1. Buka repo di GitHub → folder `public` → klik file yang mau diubah.
@@ -125,7 +126,23 @@ Salin satu blok di dalam `uniforms: [ ... ]`:
 - Foto bisa diklik pengunjung untuk dilihat ukuran penuh.
 - Kalau nama file salah ketik, kartu menampilkan tulisan **"Foto tidak ditemukan"** beserta path-nya. Cek ejaan nama file (huruf besar/kecil harus sama persis).
 
-## 7. Tambah Tool (`tools-data.js`)
+## 7. Daftar Barang Ilegal (`barang-data.js`)
+Halaman **Barang Ilegal** punya kolom pencarian dan filter kategori. Isinya diambil dari `items: [ ... ]`.
+Salin satu blok untuk menambah barang:
+```js
+{ name: "Nama Item", cat: "Alat Kejahatan", weight: "100g", img: "",
+  desc: "Barang ini apa.",
+  seize: "Apa yang dilakukan deputy saat menemukannya.", charge: "" },
+```
+- `cat` harus sama persis dengan salah satu nama di `categories: [...]` (bagian atas file). Kategori sekarang: Alat Kejahatan, Keycard, Barang Curian, Peralatan Narkoba, Bahan Narkoba, Narkoba.
+- **Kategori baru:** tambah `{ name: "Nama Kategori", color: "#hex" }` di `categories`. Urutan di `categories` = urutan tampil.
+- `weight` kosong (`""`) tampil sebagai "—". Berat **Opium Base** dan **Opium** belum diisi karena tertutup di screenshot.
+- `charge` = pasal / denda. Kalau kosong, kartu menampilkan *Belum diisi*. Isi sesuai Penal Code server, mis. `charge: "Pasal X · Denda $5.000"`.
+- Aturan umum di bagian atas halaman ada di `rules: [...]`.
+- **Ikon barang:** taruh file png/jpg (kotak, kecil) di `public/assets/barang/`, lalu isi `img: "assets/barang/hack-usb.png"`. Kalau `img` kosong atau filenya tidak ketemu, kartu menampilkan inisial nama barang.
+- Hapus barang: hapus satu blok `{ name: ... },` utuh.
+
+## 8. Tambah Tool (`tools-data.js`)
 Salin satu blok di dalam `tools: [ ... ]`:
 ```js
 { name: "Nama Tool", by: "Pembuatnya", tag: "Eksternal", desc: "Penjelasan singkat.",
@@ -134,12 +151,12 @@ Salin satu blok di dalam `tools: [ ... ]`:
 Link yang diawali `https://` otomatis dibuka di tab baru. Untuk halaman buatan sendiri, isi `href: "namafile.html"`.
 Tinggi kartu otomatis disamakan dan tombolnya selalu rata di bawah, jadi panjang deskripsi bebas.
 
-## 8. Ubah warna (`styles.css`, baris paling atas)
+## 9. Ubah warna (`styles.css`, baris paling atas)
 - `--side` = hijau tua (navbar, sidebar, hero)
 - `--gold` = emas lencana
 - Mode terang/gelap ada di `[data-theme=light]` dan `[data-theme=dark]`.
 
-## 9. Deploy
+## 10. Deploy
 Situs ini statis. Folder yang dipublikasikan adalah **`public`**, semua path aset bersifat relatif.
 - **GitHub Pages:** otomatis lewat `.github/workflows/deploy.yml` setiap commit ke `main`. Settings → Pages → Source: GitHub Actions.
 - **Cloudflare Pages:** Create project → connect repo. Build command: *(kosongkan)*. Build output directory: `public`.

@@ -1,7 +1,7 @@
 // Konfigurasi situs & isi Beranda. Semua yang bisa kamu ubah ada di sini. Lihat PANDUAN-EDIT.md.
 window.SITE = {
   name: "LSSD", domain: "lssd-imepolice.site", full: "Los Santos Sheriff's Department",
-  version: "1.0.0",
+  version: "1.1.0",
   favicon: "assets/favicon.png",   // file lokal di public/assets/. Boleh juga link gambar (https://...)
   credit: "Dibuat oleh Siah Boy (Human Resource Bureau)",
   originalHandbook: {
@@ -53,7 +53,7 @@ window.SITE = {
     quick: [
       { label: "Kamus Ten Code", href: "tencode.html" }, { label: "Ten Codes", href: "handbook.html#ten-codes" }, { label: "Response Codes", href: "handbook.html#response-code" },
       { label: "Miranda Right", href: "handbook.html#bls-miranda" }, { label: "Penal Code Robbery", href: "handbook.html#penal-robbery" },
-      { label: "Senjata Kepolisian", href: "handbook.html#senjata-legal" }
+      { label: "Senjata Kepolisian", href: "handbook.html#senjata-legal" }, { label: "Barang Ilegal", href: "barang.html" }
     ],
     tipsTitle: "Duty tips",
     tips: ["Selalu update posisi saat pengejaran.", "Bacakan Miranda Rights saat memborgol suspect.", "Dokumentasikan bukti sebelum meninggalkan lokasi."],
