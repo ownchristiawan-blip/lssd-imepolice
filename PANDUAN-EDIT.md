@@ -8,7 +8,7 @@ Semua isi yang bisa kamu ubah ada di folder `public/`:
 | Nama situs, versi, favicon, footer, **profil & kontak pembuat**, **donasi**, **pengumuman / operasi aktif**, teks Beranda, FAQ, duty tips, tombol Original Handbook | `site.js` |
 | Isi **Handbook** (semua halaman & tabel). **Kamus Ten Code ikut berubah otomatis** karena datanya diambil dari halaman Ten Codes, Response Codes, dan Radio Abbreviations di sini | `data.js` |
 | Isi **Panduan Seragam** | `seragam-data.js` |
-| Daftar **Barang Ilegal** (nama, berat, kategori, catatan sita, pasal/denda) | `barang-data.js` |
+| Daftar **Barang Ilegal** (nama barang per kategori, ikon) | `barang-data.js` |
 | Daftar **Tools** (tambah/hapus tool) | `tools-data.js` |
 | Warna / tampilan | `styles.css` (baris paling atas) |
 | Gambar & favicon, **foto seragam** (`assets/seragam/`), **ikon barang** (`assets/barang/`) | folder `assets/` |
@@ -97,6 +97,18 @@ Salin satu blok section ini ke dalam daftar `sections: [ ... ]`, lalu ganti isin
 { type: "weapons", classes: [{ name: "Class 1", items: ["Item A", "Item B"] }] }          // tambah variant: "illegal" untuk warna merah
 { type: "penal",   title: "Judul", main: "Nama Pasal", charges: ["Dakwaan 1", "Dakwaan 2"] }
 ```
+### Diagram alur (block `flow`)
+Dipakai di halaman **Alur Court Verdict**. Dibaca dari atas ke bawah. Contoh (format sama seperti isi `data.js`):
+```js
+{ "type": "flow", "items": [
+  { "kind": "start", "text": "Judul awal alur" },
+  { "kind": "step",  "text": "Langkah biasa." },
+  { "kind": "decision", "text": "Pertanyaan Ya/Tidak?",
+    "yes": { "text": "Yang dilakukan kalau Ya.", "end": true },   // "end": true = alur berhenti di cabang ini
+    "no":  { "text": "Yang dilakukan kalau Tidak." } },          // tanpa "end" = lanjut ke langkah berikutnya
+  { "kind": "end",   "text": "Langkah terakhir." }
+] }
+```
 Untuk hapus halaman: hapus satu blok `{ id: ... },` utuh. Urutan di file = urutan di sidebar.
 
 ## 6. Tambah / ubah seragam (`seragam-data.js`)
@@ -127,20 +139,16 @@ Salin satu blok di dalam `uniforms: [ ... ]`:
 - Kalau nama file salah ketik, kartu menampilkan tulisan **"Foto tidak ditemukan"** beserta path-nya. Cek ejaan nama file (huruf besar/kecil harus sama persis).
 
 ## 7. Daftar Barang Ilegal (`barang-data.js`)
-Halaman **Barang Ilegal** punya kolom pencarian dan filter kategori. Isinya diambil dari `items: [ ... ]`.
-Salin satu blok untuk menambah barang:
+Halaman **Barang Ilegal** cuma info sekilas: nama barang yang jarang ditemukan tapi wajib disita, dikelompokkan per kategori, dengan kolom pencarian dan filter kategori.
+Salin satu baris di dalam `items: [ ... ]` untuk menambah barang:
 ```js
-{ name: "Nama Item", cat: "Alat Kejahatan", weight: "100g", img: "",
-  desc: "Barang ini apa.",
-  seize: "Apa yang dilakukan deputy saat menemukannya.", charge: "" },
+{ name: "Nama Item", cat: "Alat Kejahatan", img: "" },
 ```
 - `cat` harus sama persis dengan salah satu nama di `categories: [...]` (bagian atas file). Kategori sekarang: Alat Kejahatan, Keycard, Barang Curian, Peralatan Narkoba, Bahan Narkoba, Narkoba.
 - **Kategori baru:** tambah `{ name: "Nama Kategori", color: "#hex" }` di `categories`. Urutan di `categories` = urutan tampil.
-- `weight` kosong (`""`) tampil sebagai "—". Berat **Opium Base** dan **Opium** belum diisi karena tertutup di screenshot.
-- `charge` = pasal / denda. Kalau kosong, kartu menampilkan *Belum diisi*. Isi sesuai Penal Code server, mis. `charge: "Pasal X · Denda $5.000"`.
-- Aturan umum di bagian atas halaman ada di `rules: [...]`.
+- Teks pembuka ada di `intro`. Mau tambah poin aturan di atas daftar? Isi `rules: ["Poin 1", "Poin 2"]`.
 - **Ikon barang:** taruh file png/jpg (kotak, kecil) di `public/assets/barang/`, lalu isi `img: "assets/barang/hack-usb.png"`. Kalau `img` kosong atau filenya tidak ketemu, kartu menampilkan inisial nama barang.
-- Hapus barang: hapus satu blok `{ name: ... },` utuh.
+- Hapus barang: hapus satu baris `{ name: ... },` utuh.
 
 ## 8. Tambah Tool (`tools-data.js`)
 Salin satu blok di dalam `tools: [ ... ]`:

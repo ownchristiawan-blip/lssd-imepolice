@@ -23,6 +23,12 @@
     radio: (b) => e("div", "radio", h4(b) + `<code>${x(b.format)}</code><p><em>EN</em>${x(b.example_en)}</p><p><em>ID</em>${x(b.example_id)}</p>`),
     weapons: (b) => e("div", "weapons" + (b.variant === "illegal" ? " illegal" : ""), b.classes.map((c) => `<section><h4>${x(c.name)}</h4><ol>${li(c.items)}</ol></section>`).join("")),
     penal: (b) => e("div", "penal", h4(b) + `<b>${x(b.main)}</b><ul>${li(b.charges)}</ul>`),
+    // Diagram alur: start → step / decision (Ya/Tidak) → end. Cabang dengan end: true = alur berhenti di cabang itu.
+    flow: (b) => e("div", "flow", h4(b) + b.items.map((n) => {
+      if (n.kind !== "decision") return `<div class="fl-n fl-${x(n.kind || "step")}">${x(n.text)}</div>`;
+      const br = (k, lbl) => { const o = n[k] || {}; return `<div class="fl-br fl-${k}"><b>${lbl}</b><p>${x(o.text || "")}</p><small>${o.end ? "■ Alur selesai di sini" : "↓ Lanjut"}</small></div>`; };
+      return `<div class="fl-n fl-q"><span>?</span>${x(n.text)}</div><div class="fl-brs">${br("yes", "Ya")}${br("no", "Tidak")}</div>`;
+    }).join("")),
     _: (b) => e("p", "todo", `Blok "${x(b.type)}" belum didukung di UI ini.`)
   };
 

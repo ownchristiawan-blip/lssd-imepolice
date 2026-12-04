@@ -5,8 +5,7 @@
   const color = (c) => (B.categories.find((k) => k.name === c) || {}).color || "#1b4d34";
   const ini = (n) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase();
   const icon = (i) => `<div class="brg-ic" style="--c:${x(color(i.cat))}">${i.img ? `<img src="${x(i.img)}" alt="" loading="lazy">` : ""}<b>${x(ini(i.name))}</b></div>`;
-  const card = (i) => `<article class="brg">${icon(i)}<div class="brg-b"><div class="brg-h"><h3>${x(i.name)}</h3><span class="tag sm">${x(i.weight || "—")}</span></div>` +
-    `<p>${x(i.desc)}</p><dl><dt>Penyitaan</dt><dd>${x(i.seize)}</dd><dt>Pasal / denda</dt><dd${i.charge ? "" : ' class="brg-empty"'}>${x(i.charge || "Belum diisi")}</dd></dl></div></article>`;
+  const card = (i) => `<article class="brg">${icon(i)}<h3>${x(i.name)}</h3></article>`;
   el.innerHTML = `<h1 class="ph">${x(B.title)}</h1><p class="sub" style="margin-top:14px">${x(B.intro)}</p>` +
     (B.rules.length ? `<ul class="bullets">${B.rules.map((r) => `<li>${x(r)}</li>`).join("")}</ul>` : "") +
     `<div class="brg-q"><input type="search" placeholder="Cari barang… (mis. thermite, keycard, meth)" aria-label="Cari barang"></div>` +
@@ -14,7 +13,7 @@
   const inp = el.querySelector("input"), cats = el.querySelector("#brg-cat"), out = el.querySelector("#brg-list");
   function draw() {
     const t = q.trim().toLowerCase();
-    const hit = B.items.filter((i) => !t || [i.name, i.cat, i.desc].join(" ").toLowerCase().includes(t));
+    const hit = B.items.filter((i) => !t || [i.name, i.cat].join(" ").toLowerCase().includes(t));
     cats.innerHTML = ["Semua", ...B.categories.map((k) => k.name)].map((c) => {
       const n = c === "Semua" ? hit.length : hit.filter((i) => i.cat === c).length;
       return `<button class="chip${c === cat ? " on" : ""}" data-c="${x(c)}">${x(c)} <small>${n}</small></button>`;

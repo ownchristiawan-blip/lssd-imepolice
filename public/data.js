@@ -690,6 +690,80 @@ const POCKETBOOK = {
             "Panggil DOC Central atau DOC Lokal untuk membawa suspect ke Penjara.",
             "Jika suspect court verdict, panggil DOC Central untuk escort. Jika tidak ada, lakukan /jail 99999."
           ]
+        },
+        {
+          "type": "note",
+          "title": "Suspect Court Verdict",
+          "text": "Untuk suspect dengan pasal Court Verdict, ikuti langkah lengkapnya di halaman Alur Court Verdict (berikutnya)."
+        }
+      ]
+    },
+    {
+      "id": "court-verdict",
+      "icon": "⚖",
+      "title": "Alur Court Verdict",
+      "group": "Prosedur",
+      "blocks": [
+        {
+          "type": "intro",
+          "text": "Alur yang diikuti saat menangani suspect dengan pasal Court Verdict. Ikuti dari atas ke bawah, jawab tiap pertanyaan dengan Ya atau Tidak."
+        },
+        {
+          "type": "flow",
+          "items": [
+            {
+              "kind": "start",
+              "text": "Case Court Verdict"
+            },
+            {
+              "kind": "decision",
+              "text": "Apakah perlu investigasi tambahan?",
+              "yes": {
+                "text": "Cari Unit Detective.",
+                "end": true
+              },
+              "no": {
+                "text": "Lanjut ke interogasi."
+              }
+            },
+            {
+              "kind": "step",
+              "text": "Interogasi singkat (jangan lupa bacakan Miranda sebelum mulai): dapat dari mana, dan hal lain yang sekiranya penting."
+            },
+            {
+              "kind": "decision",
+              "text": "Info yang didapat perlu investigasi lanjutan?",
+              "yes": {
+                "text": "Cari Unit Detective.",
+                "end": true
+              },
+              "no": {
+                "text": "Lanjut ke pembacaan dakwaan."
+              }
+            },
+            {
+              "kind": "step",
+              "text": "Bacakan semua Penal Code yang dikenakan ke suspect dan semua barang bawaannya, jangan hanya yang Court Verdict. JANGAN DI-BILL!"
+            },
+            {
+              "kind": "step",
+              "text": "Tanyakan ke suspect apakah ia Plead Guilty atau tidak. Keputusan suspect cukup ditulis di MDT. Menu Processed & Plead Guilty tidak usah dipilih, kedua menu itu diisi setelah Arraignment / Pembacaan Dakwaan. Setelah itu Call DOC untuk menjemput suspect."
+            },
+            {
+              "kind": "decision",
+              "text": "Apakah ada DOC available?",
+              "yes": {
+                "text": "Jelaskan ke DOC bahwa suspect ini perlu Court Verdict untuk case (ID MDT). Bantu proses tahanannya ke DOC yang menjemput sesuai SOP mereka, dan minta DOC mengarahkan agar suspect bisa mendapatkan pengacara."
+              },
+              "no": {
+                "text": "Kirim suspect menggunakan DOC lokal ke BB selama 99999 bulan, dan coba hubungi pihak DOJ. Kalau tidak ada DOJ, bilang ke suspect untuk menghubungi pengacaranya / DOJ jika sudah ada."
+              }
+            },
+            {
+              "kind": "end",
+              "text": "Lengkapi Debrief dan Evidence pada MDT terkait, evidence di-upload ke MDT. Jangan lupa lengkapi Involved Officer, khususnya IC pada situasi tersebut."
+            }
+          ]
         }
       ]
     },

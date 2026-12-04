@@ -1,7 +1,8 @@
 # Changelog
 
 ## v1.1.0
-- **Barang Ilegal:** halaman baru berisi 30 barang ilegal yang bisa disita, dikelompokkan per kategori (Alat Kejahatan, Keycard, Barang Curian, Peralatan Narkoba, Bahan Narkoba, Narkoba), dengan pencarian, berat, deskripsi, catatan penyitaan, dan kolom pasal/denda. Data di `barang-data.js`.
+- **Barang Ilegal:** halaman baru berisi 30 barang ilegal yang jarang ditemukan tapi wajib disita, dikelompokkan per kategori (Alat Kejahatan, Keycard, Barang Curian, Peralatan Narkoba, Bahan Narkoba, Narkoba), dengan pencarian dan filter kategori. Data di `barang-data.js`.
+- **Handbook:** halaman baru **Alur Court Verdict** (grup Prosedur) dalam bentuk diagram alur Ya/Tidak, plus catatan penunjuk di halaman Memproses Suspect.
 
 ## v1.0.0
 Rilis pertama situs LSSD.
