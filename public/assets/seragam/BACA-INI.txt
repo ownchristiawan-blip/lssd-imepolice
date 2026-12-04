@@ -1,0 +1,4 @@
+Taruh foto seragam di folder ini (jpg, png, atau webp).
+Contoh: patrol-senin-pria.jpg, patrol-senin-wanita.jpg
+Lalu tulis di seragam-data.js:  img: "assets/seragam/patrol-senin-pria.jpg"
+Nama file: huruf kecil, tanpa spasi (pakai tanda -). Huruf besar/kecil harus sama persis.
