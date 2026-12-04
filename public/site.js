@@ -60,6 +60,7 @@ window.SITE = {
     faqTitle: "Pertanyaan umum",
     faq: [
       { q: "Siapa yang harus saya tanya kalau bingung soal prosedur?", a: "Mulai dari satu tingkat di atas pangkatmu atau FTO, sesuai chain of command di handbook." },
+      { q: "Saya butuh bantuan terkait halaman ini, siapa yang harus dihubungi?", a: "Kamu bisa menghubungi divisi Human Resource Bureau." },
       { q: "Handbook ini resmi?", a: "Isinya dirangkum dari Original Handbook (tombolnya ada di bawah halaman Handbook). Jika ada perbedaan, aturan terbaru dari server yang berlaku." }
     ],
     closing: { text: "Siap bertugas?", label: "Mulai baca handbook", href: "handbook.html" }
