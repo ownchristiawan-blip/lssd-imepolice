@@ -59,7 +59,6 @@ window.SITE = {
     tips: ["Selalu update posisi saat pengejaran.", "Bacakan Miranda Rights saat memborgol suspect.", "Dokumentasikan bukti sebelum meninggalkan lokasi."],
     faqTitle: "Pertanyaan umum",
     faq: [
-      { q: "Bagaimana cara bergabung dengan LSSD?", a: "Isi dengan alur rekrutmen server kamu: syarat, tempat mendaftar, dan tahapan akademi." },
       { q: "Siapa yang harus saya tanya kalau bingung soal prosedur?", a: "Mulai dari satu tingkat di atas pangkatmu atau FTO, sesuai chain of command di handbook." },
       { q: "Handbook ini resmi?", a: "Isinya dirangkum dari Original Handbook (tombolnya ada di bawah halaman Handbook). Jika ada perbedaan, aturan terbaru dari server yang berlaku." }
     ],
