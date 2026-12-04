@@ -38,19 +38,9 @@ const POCKETBOOK = {
           "title": "Warna Tingkatan Staff",
           "items": [
             {
-              "color": "#9ca3af",
-              "label": "Abu",
-              "desc": "Academy Recruit"
-            },
-            {
-              "color": "#eab308",
-              "label": "Kuning",
-              "desc": "Field Staff"
-            },
-            {
-              "color": "#ef4444",
-              "label": "Merah",
-              "desc": "Supervisory Staff"
+              "color": "#3b82f6",
+              "label": "Biru",
+              "desc": "Executive Staff"
             },
             {
               "color": "#22c55e",
@@ -58,9 +48,19 @@ const POCKETBOOK = {
               "desc": "Command Staff"
             },
             {
-              "color": "#3b82f6",
-              "label": "Biru",
-              "desc": "Executive Staff"
+              "color": "#ef4444",
+              "label": "Merah",
+              "desc": "Supervisory Staff"
+            },
+            {
+              "color": "#eab308",
+              "label": "Kuning",
+              "desc": "Field Staff"
+            },
+            {
+              "color": "#9ca3af",
+              "label": "Abu",
+              "desc": "Academy Recruit"
             }
           ]
         },
@@ -485,9 +485,9 @@ const POCKETBOOK = {
           "title": "Threat Level",
           "items": [
             {
-              "color": "#22c55e",
-              "label": "Green — Low",
-              "desc": "1-2 orang per unit mobil."
+              "color": "#ef4444",
+              "label": "Red — High",
+              "desc": "All Unit and SEB deployed."
             },
             {
               "color": "#eab308",
@@ -495,9 +495,9 @@ const POCKETBOOK = {
               "desc": "1-2 orang per unit, harus ada Sergeant dengan Class 3."
             },
             {
-              "color": "#ef4444",
-              "label": "Red — High",
-              "desc": "All Unit and SEB deployed."
+              "color": "#22c55e",
+              "label": "Green — Low",
+              "desc": "1-2 orang per unit mobil."
             }
           ]
         }
