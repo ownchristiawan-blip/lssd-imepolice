@@ -17,6 +17,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Tempel versi commit ke file .js/.css supaya browser langsung ambil versi terbaru (gak nyangkut cache)
+      - name: Cache busting
+        run: |
+          v="${GITHUB_SHA::7}"
+          sed -i -E "s/(src=\"[a-z0-9-]+\.js)\"/\1?v=$v\"/g; s/(href=\"styles\.css)\"/\1?v=$v\"/g" public/*.html
+          grep -ho '?v=[a-z0-9]*' public/*.html | sort | uniq -c
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
