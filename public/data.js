@@ -106,8 +106,7 @@ const POCKETBOOK = {
             {
               "name": "Patrol Division",
               "children": [
-                "Park Ranger Bureau",
-                "Paleto Bay Station",
+                "Sandy Shores Station",
                 "Roxwood Station"
               ]
             },
@@ -124,6 +123,12 @@ const POCKETBOOK = {
                 "Aero Bureau",
                 "High Speed Response Bureau",
                 "Special Enforcement Bureau"
+              ]
+            },
+            {
+              "name": "Ranger Division",
+              "children": [
+                "Park Ranger"
               ]
             }
           ]
