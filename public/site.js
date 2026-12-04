@@ -40,8 +40,7 @@ window.SITE = {
     news: [
       { type: "operasi", tag: "Operasi aktif", date: "20 November 2026", title: "Operasi Nguntal BOLO",
         text: "Papan plate kendaraan BOLO yang masih buron atau sudah diamankan. Cek sebelum patroli.",
-        cta: { label: "Buka BOLO Board ↗", href: "https://bolo.xpp.wtf/" } },
-      { type: "info", date: "00 Bulan 2026", title: "Contoh pengumuman", text: "Hapus atau ganti dengan info rekrutmen, update aturan, atau jadwal pelatihan." }
+        cta: { label: "Buka BOLO Board ↗", href: "https://bolo.xpp.wtf/" } }
     ],
     pathTitle: "Deputy baru? Ikuti urutan ini", pathSub: "Jalur singkat supaya tidak kewalahan di minggu pertama.",
     path: [
