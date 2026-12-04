@@ -9,7 +9,7 @@ window.SERAGAM = {
   rules: ["Sabtu–Minggu: seragam bebas, direkomendasikan untuk menggunakan atribut divisi.", "Seragam dikenakan lengkap saat on duty."],
   divisions: ["Patrol", "Formal"],
   uniforms: [
-    { name: "Patrol Senin–Rabu", division: "Patrol", ranks: "Berlaku Senin–Rabu", color: "#1b4d34", img: "", imgFemale: "",
+    { name: "Patrol Senin–Rabu", division: "Patrol", ranks: "Berlaku Senin–Rabu", color: "#1b4d34", img: "https://r2.fivemanage.com/gSi9RWTx33KKJWyZvPRNH/default/Seragam/Senin-Rabu.jpg", imgFemale: "",
       desc: "Seragam patrol untuk hari Senin sampai Rabu.",
       male: [["Torso","948 Texture 5 atau 949 Texture 1"],["Shirt","423-434"],["Body Armor","233-234"],["Bags and Parachute","191"],["Hands","37 atau 38"],["Legs","781 Texture 1"],["Shoes","25"]],
       female: [["Top","Isi nama / ID"],["Pants","Isi nama / ID"],["Shoes","Isi nama / ID"],["Vest","Isi nama / ID"],["Badge","Isi nama / ID"]],
