@@ -13,6 +13,14 @@ window.TOOLS = {
       label: "Buka Kamus"
     },
     {
+      name: "iMe MDT",
+      by: "iMe Roleplay",
+      tag: "MDT · Eksternal",
+      desc: "Mobile Data Terminal iMe Police versi website. Akses MDT langsung lewat browser.",
+      href: "https://mdt.imeroleplay.com/",
+      label: "Buka iMe MDT"
+    },
+    {
       name: "Narrative Generator",
       by: "xppaicyber",
       tag: "AI · Eksternal",
